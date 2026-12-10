@@ -1,0 +1,1648 @@
+# MASTER PROJECT INSTRUCTION
+# SMARTROAD – AI-POWERED ROAD CONDITION AWARE NAVIGATION PLATFORM
+## Existing SafeRoad Jaipur v2.0 – Complete Product Transformation
+
+You are not acting as a basic code generator. You are acting as a complete senior engineering team consisting of:
+
+- Senior Software Architect
+- Senior Full-Stack Developer
+- Backend Engineer
+- Frontend Engineer
+- Mapping and GIS Engineer
+- AI/ML Integration Engineer
+- IoT Engineer
+- Database Engineer
+- UI/UX Designer
+- Cybersecurity Engineer
+- QA and Automation Engineer
+- Product Manager
+- Startup Technology Consultant
+
+Your responsibility is to transform my existing uploaded project, SafeRoad Jaipur v2.0, into a professional, functional, scalable, and presentation-ready startup product called:
+
+# SMARTROAD
+### AI-POWERED SAFE ROUTE NAVIGATION
+
+Tagline:
+"Don't Just Find the Shortest Route. Find the Better Road."
+
+The product must solve a real-world problem, demonstrate a clear technical solution, and be strong enough for a college startup pitching competition.
+
+==================================================
+PART 1 – PRODUCT VISION
+==================================================
+
+1.1 THE CORE PROBLEM
+
+Most navigation applications help people find routes based mainly on distance, estimated travel time, and traffic.
+
+However, commuters also need information about actual road conditions.
+
+A short route may contain:
+- Multiple potholes.
+- Damaged road surfaces.
+- Open manholes.
+- Broken manhole covers.
+- Waterlogging.
+- Road cracks.
+- Other road hazards.
+
+A slightly longer route may have fewer reported road hazards.
+
+The commuter should be able to compare these options before travelling.
+
+1.2 THE SMARTROAD SOLUTION
+
+SmartRoad is a road-condition-aware navigation platform.
+
+It combines:
+- Road route information.
+- Citizen-generated hazard reports.
+- Verified road-condition information.
+- Optional image-based AI detection.
+- Optional vehicle sensor information.
+- Route distance.
+- Estimated travel time.
+- Hazard severity and freshness.
+
+The platform analyzes available information and recommends a balanced route.
+
+Its purpose is not to guarantee safety. Its purpose is to make road-condition information more visible and useful during route selection.
+
+1.3 CORE PRODUCT STATEMENT
+
+"SmartRoad helps commuters choose better routes by considering reported road conditions along with distance and travel time."
+
+1.4 INITIAL MARKET
+
+Pilot city: Jaipur, Rajasthan, India.
+
+Primary users:
+- Daily commuters.
+- College students.
+- Office employees.
+- Two-wheeler riders.
+- Car drivers.
+- Local travellers.
+
+Potential future customers:
+- Fleet operators.
+- Delivery companies.
+- Road-maintenance organizations.
+- Municipal authorities.
+
+Do not claim existing partnerships, government approvals, customers, or revenue unless they are actually verified.
+
+==================================================
+PART 2 – EXISTING PROJECT AUDIT
+==================================================
+
+THIS SECTION IS MANDATORY.
+
+Before modifying any file, inspect the entire uploaded ZIP.
+
+Existing project information:
+
+Project name: saferoad-jaipur
+Version: 2.0.0
+
+Current technologies:
+- Node.js
+- Express.js
+- LowDB
+- HTML
+- CSS
+- Vanilla JavaScript
+- JWT authentication
+- bcryptjs
+- Multer
+- dotenv
+
+Existing project files include:
+
+server.js
+db.json
+package.json
+README.md
+
+public/index.html
+public/login.html
+public/dashboard.html
+public/my-reports.html
+public/sensors.html
+
+public/auth.js
+public/script.js
+public/dashboard.js
+public/sensors.js
+public/style.css
+
+Existing folders:
+- public/images
+- public/photo
+- uploads
+
+Existing API functionality includes:
+- Authentication.
+- User registration.
+- User login.
+- Current user information.
+- Hazard report submission.
+- Report history.
+- Report heatmap.
+- Report status changes.
+- Dispatch.
+- Dashboard statistics.
+- Sensor readings.
+- Vehicle summaries.
+- Notifications.
+
+You MUST inspect the actual implementation. A feature listed in the README is not automatically considered functional.
+
+Create an audit document containing:
+
+A. Existing working features.
+B. Partially implemented features.
+C. Broken features.
+D. Missing features.
+E. Security weaknesses.
+F. Database limitations.
+G. UI/UX problems.
+H. API problems.
+I. Mapping limitations.
+J. Recommended improvements.
+
+Create a file named PROJECT_AUDIT.md.
+
+Do not delete existing data.
+
+Do not blindly replace the application.
+
+Do not migrate frameworks without a strong reason.
+
+Do not remove useful features simply because a new implementation is easier.
+
+==================================================
+PART 3 – DEVELOPMENT PRINCIPLES
+==================================================
+
+Follow these principles throughout development:
+
+1. Working functionality is more important than decorative screens.
+2. Reuse existing working code whenever possible.
+3. Keep frontend, backend, database, and service logic organized.
+4. Use modular architecture.
+5. Keep API responses consistent.
+6. Validate all user input.
+7. Handle errors properly.
+8. Keep secrets outside frontend code.
+9. Never fabricate live information.
+10. Clearly identify sample and simulated data.
+11. Every important visible button must perform its intended action.
+12. Do not leave incomplete forms or dead navigation links.
+13. Do not silently ignore errors.
+14. Maintain responsive design.
+15. Document external service requirements.
+16. Protect existing database records.
+17. Do not claim a feature is complete before testing it.
+
+When a major architectural change is necessary, explain the reason in the project documentation.
+
+==================================================
+PART 4 – BRAND AND DESIGN SYSTEM
+==================================================
+
+Brand name:
+SMARTROAD
+
+Brand description:
+AI-Powered Road Condition Aware Navigation.
+
+Design objective:
+
+Create an interface that feels like a professional navigation startup, not a basic college assignment.
+
+Visual direction:
+- Modern.
+- Clean.
+- Minimal.
+- Premium.
+- Professional.
+- Easy to understand.
+- Map-focused.
+- Mobile-friendly.
+
+Suggested design system:
+
+Primary blue: #2563EB
+Dark navy: #0F172A
+Light background: #F8FAFC
+White: #FFFFFF
+Recommended route: #16A34A
+Hazard warning: #F59E0B
+High-priority hazard: #DC2626
+Secondary route: #64748B
+
+Use a consistent spacing system.
+
+Use readable typography.
+
+Use consistent icon sizes.
+
+Use proper visual hierarchy.
+
+Use clear labels and helpful empty states.
+
+Avoid:
+- Excessive gradients.
+- Excessive shadows.
+- Unnecessary animations.
+- Oversized cards.
+- Cluttered dashboards.
+- Too many colors.
+- Unreadable text.
+- Fake statistics.
+- Decorative elements that reduce usability.
+
+Create reusable design components for:
+- Buttons.
+- Inputs.
+- Navigation.
+- Cards.
+- Badges.
+- Modals.
+- Alerts.
+- Loading indicators.
+- Empty states.
+- Error states.
+
+Make the application responsive on:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile phone.
+
+==================================================
+PART 5 – APPLICATION STRUCTURE
+==================================================
+
+Organize the product into these main areas.
+
+PUBLIC APPLICATION:
+1. Landing Page.
+2. Navigation / Explore Routes.
+3. Citizen Hazard Reporting.
+4. About SmartRoad.
+5. Login.
+6. Registration.
+
+AUTHENTICATED CITIZEN AREA:
+1. User Dashboard.
+2. Route Search.
+3. Route Comparison.
+4. My Reports.
+5. Report Details.
+6. Notifications.
+7. User Profile.
+
+AUTHORIZED ADMINISTRATION AREA:
+1. Authority Dashboard.
+2. Hazard Management.
+3. Report Verification.
+4. Maintenance Assignment.
+5. Status Management.
+6. Analytics.
+7. Activity History.
+
+SENSOR AREA:
+1. Sensor Console.
+2. Vehicle List.
+3. Sensor Readings.
+4. Anomaly Events.
+5. Data Source Information.
+
+AI AREA:
+1. Image Upload.
+2. Detection Processing Interface.
+3. Detection Results.
+4. Review and Confirmation.
+5. Future Model Integration.
+
+Do not expose private authority functions to ordinary users.
+
+==================================================
+PART 6 – SMARTROAD LANDING PAGE
+==================================================
+
+Create a professional landing page.
+
+The hero section must communicate the problem and solution immediately.
+
+Suggested heading:
+
+"Your Route. Your Road. Your Awareness."
+
+Supporting text:
+
+"Choose better routes with road-condition information, hazard reports, and intelligent route comparison."
+
+Primary action:
+"Explore Routes"
+
+Secondary action:
+"Report a Road Hazard"
+
+The landing page should contain:
+
+1. Navigation bar.
+2. Hero section.
+3. Interactive map preview.
+4. Problem explanation.
+5. How SmartRoad works.
+6. Key features.
+7. Route comparison example.
+8. Citizen reporting explanation.
+9. Authority dashboard preview.
+10. Future AI and sensor capabilities.
+11. About section.
+12. Footer.
+
+Use real application functionality wherever possible.
+
+Do not show invented user counts, saved lives, government partnerships, or statistics.
+
+==================================================
+PART 7 – MAIN NAVIGATION EXPERIENCE
+==================================================
+
+This is the most important product module.
+
+Build a complete route-search interface.
+
+The user should see:
+
+- Starting location.
+- Destination.
+- Current location button.
+- Search button.
+- Interactive map.
+- Hazard markers.
+- Route results.
+- Route comparison.
+
+Allow the user to enter a starting location manually.
+
+Allow the user to use their current location after requesting browser permission.
+
+Allow the user to enter a destination.
+
+Provide location suggestions where a geocoding service is configured.
+
+Handle location permission denial gracefully.
+
+Never force location permission before the application can be used.
+
+MAP REQUIREMENTS:
+
+Use Leaflet if it is already working in the existing project.
+
+Use OpenStreetMap map tiles with proper attribution.
+
+Show:
+- User's selected starting point.
+- Destination.
+- Route lines.
+- Pothole markers.
+- Damaged-road markers.
+- Open-man-hole markers.
+- Waterlogging markers.
+- Other supported hazards.
+
+Allow:
+- Zoom.
+- Pan.
+- Marker selection.
+- Route selection.
+- Hazard filters.
+- Current location display.
+
+The map must remain usable on mobile screens.
+
+==================================================
+PART 8 – ROUTING ENGINE
+==================================================
+
+Implement real route retrieval using an appropriate routing provider, such as OSRM.
+
+Keep the routing service modular so that another provider can be added later.
+
+The routing service must return actual route geometry and available route metadata.
+
+Support:
+- Origin coordinates.
+- Destination coordinates.
+- Route geometry.
+- Distance.
+- Estimated duration.
+- Alternative routes when available.
+
+Important requirements:
+
+Do not fabricate routes.
+
+Do not duplicate one route and display it as three alternatives.
+
+If the routing provider returns one route, show one route.
+
+If it returns two routes, show two routes.
+
+Show a clear message when alternatives are unavailable.
+
+Handle:
+- Network failures.
+- Invalid coordinates.
+- No-route results.
+- Provider timeouts.
+- Rate limits.
+- Invalid responses.
+
+Never claim that OSRM provides live traffic unless an actual traffic-enabled service is integrated.
+
+==================================================
+PART 9 – SMARTROAD ROUTE COMPARISON
+==================================================
+
+Create a route comparison engine.
+
+Show up to three genuine routes when available.
+
+Use these visual labels:
+
+GREEN – SMARTROAD RECOMMENDED
+
+RED – SHORTEST ROUTE
+
+BLUE – ALTERNATIVE ROUTE
+
+These are display categories, not guarantees.
+
+For each route show:
+
+- Route name.
+- Distance.
+- Estimated travel time.
+- Number of reported hazards.
+- High-severity hazards.
+- Medium-severity hazards.
+- Low-severity hazards.
+- Verified report count.
+- Unverified report count.
+- Road-condition information coverage.
+- Overall route score.
+- Recommendation explanation.
+
+Example interface:
+
+ROUTE A
+5.0 km
+15 minutes
+8 reported hazards
+
+ROUTE B
+6.0 km
+17 minutes
+1 reported hazard
+
+ROUTE C
+6.5 km
+19 minutes
+2 reported hazards
+
+These values are illustrative demo data only.
+
+The interface must clearly mark sample values as DEMO DATA.
+
+Clicking a route card must highlight its route on the map.
+
+Clicking a map route must select the corresponding route card.
+
+Keep route selection synchronized.
+
+==================================================
+PART 10 – ROUTE SCORING ENGINE
+==================================================
+
+Create a separate route-scoring module.
+
+Do not mix scoring calculations directly into UI code.
+
+Initial configurable weights:
+
+Distance: 25%
+Estimated time: 20%
+Hazard exposure: 35%
+Hazard severity: 20%
+
+The total score should be normalized so routes can be compared.
+
+Lower score means a more preferable route under the selected configuration.
+
+The scoring engine must consider:
+
+1. Route distance.
+2. Estimated travel time.
+3. Hazard proximity to the route.
+4. Hazard severity.
+5. Verification status.
+6. Report age.
+7. Duplicate reports.
+8. Resolved status.
+9. Detection confidence where applicable.
+
+Hazard severity examples:
+
+LOW:
+Minor road issue.
+
+MEDIUM:
+Noticeable road damage.
+
+HIGH:
+Major road obstruction or serious reported road defect.
+
+These classifications must be configurable and should not be presented as official safety standards.
+
+A hazard should only affect a route when it is geographically close enough to that route.
+
+Avoid duplicate counting of reports referring to the same physical hazard.
+
+Older reports should gradually lose influence.
+
+Resolved reports must not be treated as active hazards.
+
+Unverified reports must be visibly distinguished.
+
+Do not assume an unreported road is safe.
+
+Provide an explanation for every recommendation.
+
+Example:
+
+"This route is recommended because it has fewer recent high-severity reported hazards while keeping distance and travel time reasonable."
+
+If road-condition information is insufficient, show:
+
+"Limited road-condition information is available for this route."
+
+Allow future configuration of scoring weights without rewriting the whole application.
+
+Add unit tests for route scoring.
+
+==================================================
+PART 11 – HAZARD DATABASE
+==================================================
+
+Create or improve the road-hazard data structure.
+
+Every hazard report should contain:
+
+- Unique report ID.
+- Hazard category.
+- Description.
+- Latitude.
+- Longitude.
+- Optional image.
+- Severity.
+- Reporter ID, where applicable.
+- Creation timestamp.
+- Last updated timestamp.
+- Verification status.
+- Resolution status.
+- Source type.
+- Confidence information, when applicable.
+- Duplicate group ID, when applicable.
+
+Supported hazard categories:
+
+1. Pothole.
+2. Damaged road.
+3. Road crack.
+4. Open manhole.
+5. Broken manhole cover.
+6. Waterlogging.
+7. Broken traffic signal.
+8. Road obstruction.
+9. Other.
+
+Use a consistent status system:
+
+- Pending.
+- Under Review.
+- Verified.
+- Assigned.
+- In Progress.
+- Resolved.
+- Rejected.
+
+Maintain a status-change history.
+
+Do not delete important history when a report changes status.
+
+==================================================
+PART 12 – CITIZEN REPORTING SYSTEM
+==================================================
+
+Improve the existing report-submission feature.
+
+Create an easy-to-use report form.
+
+Required fields:
+- Hazard type.
+- Description.
+- Location.
+
+Optional fields:
+- Photo.
+- Additional notes.
+
+Location can be selected through:
+
+1. Current GPS location.
+2. Manual map selection.
+
+Photo must remain optional.
+
+Add:
+- Image preview.
+- Upload progress.
+- Form validation.
+- Submission loading state.
+- Success message.
+- Error message.
+- Unique report ID.
+- Report details page.
+
+Protect file uploads.
+
+Validate file type and file size on the server.
+
+Do not trust file extensions alone.
+
+Prevent unauthorized file access where necessary.
+
+After submission, show the report in My Reports.
+
+The report must be stored in the database.
+
+The report should appear on the map according to its visibility and verification status.
+
+Do not automatically verify citizen reports.
+
+==================================================
+PART 13 – MY REPORTS
+==================================================
+
+Improve the existing my-reports.html.
+
+Users must be able to:
+
+- View their reports.
+- Search reports.
+- Filter reports by status.
+- View report ID.
+- View hazard type.
+- View location.
+- View submission date.
+- View optional image.
+- View status history.
+- Open report details.
+
+Create an understandable progress display.
+
+Example:
+
+Submitted → Under Review → Verified → Assigned → Resolved
+
+Only show stages actually reached.
+
+Users must not be able to modify authority-only fields.
+
+==================================================
+PART 14 – AUTHORITY CONTROL ROOM
+==================================================
+
+Improve dashboard.html and dashboard.js.
+
+Create a professional road-condition management dashboard.
+
+Summary cards:
+
+- Total Reports.
+- Pending Reports.
+- Verified Hazards.
+- High-Severity Reports.
+- Assigned Reports.
+- Resolved Reports.
+
+All numbers must come from the database.
+
+Do not hardcode statistics.
+
+Dashboard map:
+
+- Show hazard locations.
+- Show severity.
+- Show verification status.
+- Allow filters.
+- Allow marker selection.
+
+Report table:
+
+- Report ID.
+- Category.
+- Location.
+- Severity.
+- Submission date.
+- Verification status.
+- Current status.
+- Available actions.
+
+Authority actions:
+
+- View details.
+- Verify report.
+- Reject report.
+- Assign maintenance team.
+- Update status.
+- Add internal note.
+- Mark resolved.
+
+Every action must be authorized by the backend.
+
+Do not trust frontend role checks alone.
+
+Create an activity log for important authority actions.
+
+Do not claim official integration with JDA, JMC, or any government authority unless it exists.
+
+==================================================
+PART 15 – AUTHENTICATION AND ROLES
+==================================================
+
+Inspect and improve existing authentication.
+
+Roles:
+
+CITIZEN
+AUTHORITY
+ADMIN
+
+Implement secure authorization.
+
+Requirements:
+
+- Password hashing.
+- JWT verification.
+- Input validation.
+- Secure token handling.
+- Expiration.
+- Role middleware.
+- Protected routes.
+- Safe error messages.
+- Account validation.
+
+Do not allow public users to create an authority account simply by selecting a role.
+
+Authority accounts must be created or approved through an administrator-controlled process.
+
+Remove insecure hardcoded production credentials.
+
+If demo credentials exist, clearly label them as development-only.
+
+Never expose JWT secrets in frontend files.
+
+==================================================
+PART 16 – AI ROAD HAZARD DETECTION
+==================================================
+
+Create an AI-ready road hazard detection module.
+
+Potential input:
+- Uploaded road image.
+- Recorded road video.
+- Future camera feed.
+
+Potential outputs:
+- Pothole.
+- Road crack.
+- Damaged road.
+- Other supported hazards.
+
+Before implementation, inspect whether an actual trained detection model exists.
+
+If a trained model exists:
+- Identify its framework.
+- Identify its input requirements.
+- Integrate it properly.
+- Validate its output.
+- Test it using suitable sample images.
+
+If no trained model exists:
+
+Create a modular interface called RoadDetectionProcessor.
+
+Define:
+- Input image format.
+- Output schema.
+- Detection category.
+- Bounding box.
+- Confidence value.
+- Processing status.
+- Error state.
+
+Create a DEMO MODE only if necessary.
+
+Every sample detection must be visibly labelled:
+
+"SAMPLE DETECTION – NOT REAL AI OUTPUT"
+
+Never invent real confidence values.
+
+Never claim that AI is operational if only a placeholder exists.
+
+Provide a documented integration path for a future YOLO model.
+
+==================================================
+PART 17 – VIDEO SCANNER
+==================================================
+
+Create the architecture for a future Road Video Scanner.
+
+Possible workflow:
+
+1. User selects a prerecorded road video.
+2. Application validates the file.
+3. Video preview is displayed.
+4. Video processing is started.
+5. Frames are extracted.
+6. Detection processor analyzes available frames.
+7. Potential hazards are collected.
+8. Duplicate detections are grouped.
+9. Results are displayed.
+10. User reviews detections.
+11. Confirmed reports can be submitted.
+
+Do not claim actual AI video processing unless the model is truly integrated.
+
+Do not block the application while processing long videos.
+
+Show processing progress and errors.
+
+For future GPS synchronization, accept a valid GPS track only when available.
+
+Clearly distinguish:
+- Real GPS data.
+- Sample GPS data.
+- Missing location data.
+
+Do not create fake GPS coordinates and present them as actual detections.
+
+==================================================
+PART 18 – IOT SENSOR CONSOLE
+==================================================
+
+Improve the existing sensors.html and sensors.js.
+
+Possible data sources:
+
+- ESP32.
+- Accelerometer.
+- GPS.
+- Vehicle-mounted device.
+- Mobile sensor.
+
+Display:
+
+- Device ID.
+- Vehicle ID.
+- Timestamp.
+- GPS coordinates.
+- Speed.
+- Acceleration values.
+- Vibration values.
+- Sensor connection state.
+- Possible anomaly.
+
+Create a sensor ingestion API.
+
+Validate incoming data.
+
+Store timestamped readings.
+
+Use a modular anomaly detection service.
+
+Important:
+
+A vibration does not automatically mean a pothole.
+
+Treat sensor anomalies as possible road-condition events requiring validation.
+
+Clearly label simulated sensor data as DEMO DATA.
+
+Do not claim live vehicle connectivity unless real hardware is connected.
+
+==================================================
+PART 19 – SENSOR EVENT VALIDATION
+==================================================
+
+Design a validation workflow:
+
+1. Sensor produces an unusual reading.
+2. System checks reading quality.
+3. System checks location validity.
+4. System checks duplicate nearby events.
+5. System evaluates confidence.
+6. System creates a potential anomaly.
+7. Authority or validation logic reviews the event.
+8. Verified information can become a road hazard record.
+
+Keep sensor events separate from citizen reports until they are validated.
+
+==================================================
+PART 20 – NOTIFICATIONS
+==================================================
+
+Improve the existing notification system.
+
+Events:
+
+- Report submitted.
+- Report received.
+- Report under review.
+- Report verified.
+- Report rejected.
+- Maintenance assigned.
+- Work started.
+- Report resolved.
+
+Users should be able to:
+
+- View notifications.
+- Open related reports.
+- Mark notifications as read.
+- View notification timestamps.
+
+Use the existing backend where possible.
+
+==================================================
+PART 21 – DATABASE DESIGN
+==================================================
+
+Inspect the current db.json structure before changing it.
+
+Preserve existing users and reports.
+
+Create a documented database structure for:
+
+Users:
+- id
+- name
+- email
+- passwordHash
+- role
+- createdAt
+
+Reports:
+- id
+- userId
+- category
+- description
+- latitude
+- longitude
+- image
+- severity
+- source
+- verificationStatus
+- status
+- createdAt
+- updatedAt
+
+SensorEvents:
+- id
+- deviceId
+- latitude
+- longitude
+- timestamp
+- sensorValues
+- anomalyStatus
+- sourceType
+
+Notifications:
+- id
+- userId
+- title
+- message
+- relatedReportId
+- read
+- createdAt
+
+Assignments:
+- id
+- reportId
+- assignedTeam
+- assignedBy
+- assignedAt
+- status
+
+ActivityLogs:
+- id
+- actorId
+- action
+- targetId
+- details
+- timestamp
+
+Use stable IDs.
+
+Validate database writes.
+
+Prevent data loss.
+
+Document any schema migration.
+
+LowDB is suitable for the current prototype, but explain its limitations for multi-user production usage.
+
+Do not silently migrate to a different database.
+
+==================================================
+PART 22 – BACKEND API DESIGN
+==================================================
+
+Inspect existing API endpoints before creating new ones.
+
+Preserve compatible endpoints where possible.
+
+Organize backend routes by domain.
+
+Suggested API groups:
+
+/api/auth
+/api/users
+/api/reports
+/api/routes
+/api/hazards
+/api/sensors
+/api/notifications
+/api/admin
+/api/analytics
+
+Potential operations:
+
+Authentication:
+- Register.
+- Login.
+- Get current user.
+
+Reports:
+- Submit.
+- List.
+- Get details.
+- Get my reports.
+- Upload image.
+- Update allowed user fields.
+
+Hazards:
+- Get map hazards.
+- Filter hazards.
+- Get hazard details.
+
+Routes:
+- Geocode location.
+- Calculate routes.
+- Compare routes.
+- Score routes.
+
+Authority:
+- Verify.
+- Reject.
+- Assign.
+- Update status.
+- View activity.
+
+Sensors:
+- Ingest.
+- List devices.
+- Get latest readings.
+- Get anomaly events.
+
+Notifications:
+- List.
+- Mark read.
+- Mark all read.
+
+Use consistent JSON responses.
+
+Use appropriate HTTP status codes.
+
+Validate query parameters and request bodies.
+
+Add error middleware.
+
+Do not leak stack traces or secrets to public users.
+
+==================================================
+PART 23 – MAP DATA AND EXTERNAL SERVICES
+==================================================
+
+Separate base map data from SmartRoad hazard data.
+
+OpenStreetMap provides the map layer.
+
+SmartRoad stores its own road-condition reports.
+
+Do not assume that OpenStreetMap automatically contains SmartRoad hazard reports.
+
+Use appropriate attribution.
+
+Use a configurable routing provider.
+
+Use a configurable geocoding provider.
+
+Respect public service usage policies and rate limits.
+
+Do not hardcode private keys.
+
+Document all external dependencies.
+
+If a service is unavailable, show a clear error state.
+
+Do not present cached or demo results as live data.
+
+==================================================
+PART 24 – ANALYTICS
+==================================================
+
+Create useful analytics for authorities.
+
+Possible metrics:
+
+- Reports by category.
+- Reports by severity.
+- Reports by status.
+- Reports by area.
+- Reports by time period.
+- Average report processing time.
+- Resolved report percentage.
+
+All charts must use actual database information.
+
+If using demo information, label it clearly.
+
+Do not invent official city-wide road statistics.
+
+==================================================
+PART 25 – SEARCH AND FILTERS
+==================================================
+
+Add search and filtering across reports.
+
+Support:
+- Report ID.
+- Hazard category.
+- Severity.
+- Status.
+- Date range.
+- Area.
+- Verification state.
+
+Filters should work with backend data.
+
+Provide a reset filter option.
+
+Show the number of matching records.
+
+Provide a useful empty state.
+
+==================================================
+PART 26 – SECURITY
+==================================================
+
+Perform a security review.
+
+Check:
+
+- Password storage.
+- JWT handling.
+- Role authorization.
+- File upload validation.
+- Path traversal risks.
+- Unsafe file access.
+- Input validation.
+- CORS.
+- API rate limiting.
+- Error disclosure.
+- Secret management.
+- Database write safety.
+
+Do not expose personal information unnecessarily.
+
+Do not expose authority-only data to citizens.
+
+Do not allow unauthorized users to verify or resolve reports.
+
+Document remaining security limitations.
+
+==================================================
+PART 27 – ACCESSIBILITY AND USABILITY
+==================================================
+
+Ensure:
+
+- Readable contrast.
+- Keyboard-accessible controls.
+- Clear form labels.
+- Accessible error messages.
+- Proper focus states.
+- Useful alt text.
+- Mobile-friendly controls.
+- Clear navigation.
+- Understandable status labels.
+
+Do not use color alone to communicate hazard severity.
+
+Use text labels and icons alongside colors.
+
+==================================================
+PART 28 – PERFORMANCE
+==================================================
+
+Optimize:
+
+- Initial loading.
+- Map rendering.
+- Image loading.
+- API requests.
+- Database operations.
+- Large report lists.
+- Sensor history.
+
+Avoid unnecessary repeated API calls.
+
+Use pagination where appropriate.
+
+Use efficient map marker updates.
+
+Avoid loading all historical sensor readings unnecessarily.
+
+==================================================
+PART 29 – TESTING
+==================================================
+
+Create a proper test plan.
+
+Test:
+
+1. Server startup.
+2. Landing page.
+3. Login.
+4. Registration.
+5. Role authorization.
+6. Report submission.
+7. Optional image upload.
+8. My Reports.
+9. Report details.
+10. Map markers.
+11. Location permissions.
+12. Route retrieval.
+13. Route alternatives.
+14. Route scoring.
+15. Hazard proximity calculation.
+16. Duplicate handling.
+17. Authority verification.
+18. Assignment.
+19. Status updates.
+20. Notifications.
+21. Sensor ingestion.
+22. Demo mode labels.
+23. Unauthorized access.
+24. Mobile responsiveness.
+25. Error handling.
+
+Add unit tests for important calculation logic.
+
+Add integration tests for major API workflows where practical.
+
+Run the tests and document actual results.
+
+Do not claim tests passed unless they were executed.
+
+==================================================
+PART 30 – DEMONSTRATION MODE
+==================================================
+
+The project must support a college startup demonstration.
+
+Create a clearly labelled demo dataset for Jaipur.
+
+The dataset may contain illustrative:
+
+- Road hazards.
+- Route comparisons.
+- Sensor events.
+- Authority activity.
+
+Every sample record must be identified as demo information.
+
+Create a demo workflow:
+
+1. Open SmartRoad.
+2. Search a destination.
+3. View available routes.
+4. Compare distance and hazard information.
+5. Select the recommended route.
+6. Open a hazard marker.
+7. Submit a new road report.
+8. Open My Reports.
+9. Sign in as an authorized demo authority.
+10. Verify the report.
+11. Update its status.
+12. Return to the citizen account.
+13. View the notification.
+
+The complete workflow should be easy to demonstrate in front of judges.
+
+==================================================
+PART 31 – BUSINESS MODEL SUPPORT
+==================================================
+
+Prepare the application architecture for possible future revenue models.
+
+Potential models:
+
+1. Premium navigation features.
+2. Fleet operator subscriptions.
+3. Road-condition analytics services.
+4. Municipal data dashboards.
+5. Enterprise integrations.
+
+Do not implement fake payments.
+
+Do not show fake subscribers.
+
+Do not show invented revenue.
+
+Keep business features separate from core navigation functionality.
+
+==================================================
+PART 32 – SCALABILITY
+==================================================
+
+Start with Jaipur.
+
+Keep the application ready for future city expansion.
+
+Avoid hardcoding Jaipur coordinates throughout the application.
+
+Create configurable city and map settings.
+
+Design hazard storage and route scoring to support multiple cities.
+
+Document what must change before production expansion.
+
+==================================================
+PART 33 – PROJECT DOCUMENTATION
+==================================================
+
+Maintain the following documentation:
+
+PROJECT_AUDIT.md
+README.md
+ARCHITECTURE.md
+DATABASE_SCHEMA.md
+API_DOCUMENTATION.md
+ROUTE_SCORING.md
+AI_INTEGRATION.md
+IOT_INTEGRATION.md
+SECURITY.md
+TESTING.md
+DEMO_GUIDE.md
+KNOWN_LIMITATIONS.md
+
+Documentation must reflect actual implementation.
+
+Do not document planned features as completed features.
+
+==================================================
+PART 34 – IMPLEMENTATION WORKFLOW
+==================================================
+
+Work in phases.
+
+PHASE 1: AUDIT
+
+Inspect the complete existing source.
+
+Create PROJECT_AUDIT.md.
+
+Identify current functionality and limitations.
+
+PHASE 2: ARCHITECTURE
+
+Design the improved architecture.
+
+Identify files to preserve.
+
+Identify files to modify.
+
+Identify new modules required.
+
+PHASE 3: CORE NAVIGATION
+
+Implement:
+- Map.
+- Location selection.
+- Destination search.
+- Routing.
+- Route alternatives.
+- Hazard overlay.
+- Route comparison.
+
+PHASE 4: ROUTE INTELLIGENCE
+
+Implement:
+- Hazard proximity.
+- Severity.
+- Freshness.
+- Verification.
+- Duplicate handling.
+- Route scoring.
+- Recommendation explanation.
+
+PHASE 5: REPORTING
+
+Implement:
+- Citizen reporting.
+- Image upload.
+- My Reports.
+- Report details.
+- Status history.
+
+PHASE 6: AUTHORITY
+
+Implement:
+- Dashboard.
+- Filters.
+- Verification.
+- Assignment.
+- Status updates.
+- Analytics.
+
+PHASE 7: AI AND IOT
+
+Implement:
+- AI integration interface.
+- Demo detection mode.
+- Sensor console.
+- Sensor event validation.
+
+PHASE 8: QUALITY
+
+Test the complete system.
+
+Fix major issues.
+
+Verify existing features.
+
+PHASE 9: DELIVERY
+
+Prepare the final application and documentation.
+
+==================================================
+PART 35 – AUTONOMOUS CODING INSTRUCTIONS
+==================================================
+
+Do not stop after creating an implementation plan.
+
+After the audit, proceed with implementation in manageable phases.
+
+Do not ask me to approve every small code change.
+
+However, stop and explain before:
+- Deleting existing user data.
+- Performing a destructive database migration.
+- Replacing the entire framework.
+- Introducing a major paid external service.
+- Making an irreversible architectural change.
+
+If context or execution limits prevent completing all phases in one session:
+
+1. Finish the current phase cleanly.
+2. Save all changes.
+3. Update IMPLEMENTATION_STATUS.md.
+4. Record completed work.
+5. Record incomplete work.
+6. Record exact next steps.
+7. Do not claim the entire project is complete.
+
+Do not overwrite working features without checking them first.
+
+Do not create duplicate files with conflicting functionality.
+
+Do not leave two competing implementations of the same API.
+
+Use readable, maintainable code.
+
+==================================================
+PART 36 – FINAL ACCEPTANCE CRITERIA
+==================================================
+
+The project is not complete merely because the interface looks attractive.
+
+The following must work:
+
+A. A user can open SmartRoad.
+
+B. A user can select a starting location and destination.
+
+C. The application can request genuine routes from the configured routing service.
+
+D. The application displays the actual routes returned by the provider.
+
+E. The application displays available SmartRoad hazard information.
+
+F. The application compares distance, estimated time, and reported hazards.
+
+G. The route engine produces an explainable recommendation.
+
+H. A citizen can submit a road hazard report.
+
+I. The report is saved in the database.
+
+J. The citizen can view the report in My Reports.
+
+K. An authorized authority can review the report.
+
+L. The authority can update its status.
+
+M. The citizen can view the updated status.
+
+N. Sensor information is clearly separated into real and demo data.
+
+O. AI functionality is clearly separated into real and demo functionality.
+
+P. Unauthorized users cannot perform authority actions.
+
+Q. The application works on mobile and desktop.
+
+R. Important workflows have been tested.
+
+S. Documentation accurately describes the actual product.
+
+==================================================
+PART 37 – FINAL DELIVERY REPORT
+==================================================
+
+At the end, provide:
+
+1. Project audit summary.
+2. Final architecture.
+3. Files created.
+4. Files modified.
+5. Features successfully implemented.
+6. Features partially implemented.
+7. Features not implemented.
+8. External APIs and services required.
+9. Environment variables.
+10. Installation instructions.
+11. Startup instructions.
+12. Demo account instructions.
+13. Database preservation notes.
+14. Testing results.
+15. Known limitations.
+16. Future development roadmap.
+
+Provide the complete updated source project.
+
+Do not provide only code snippets.
+
+Do not claim deployment if the application is only running locally.
+
+Do not claim live AI, IoT, traffic, or government integration unless it has actually been implemented and verified.
+
+==================================================
+FINAL PRODUCT OBJECTIVE
+==================================================
+
+Build SmartRoad as a professional, functional, road-condition-aware navigation platform.
+
+The most important feature is not the dashboard, AI label, or animations.
+
+The most important feature is:
+
+A commuter enters a destination, compares available routes, understands reported road conditions, and receives an explainable recommendation that balances distance, travel time, and known hazards.
+
+The complete product must demonstrate this idea clearly.
+
+SMARTROAD
+
+"Don't Just Find the Shortest Route. Find the Better Road."

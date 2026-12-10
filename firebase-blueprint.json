@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated SmartRoad user profile with role metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["CITIZEN", "AUTHORITY", "ADMIN"] },
+        "preferredCity": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AuthorityGrant": {
+      "title": "AuthorityGrant",
+      "description": "Admin-approved authority access record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "department": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "department", "grantedBy", "createdAt", "updatedAt"]
+    },
+    "RoadHazard": {
+      "title": "RoadHazard",
+      "description": "Citizen, AI-assisted, sensor-validated, or demo road hazard report.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "POTHOLE",
+            "DAMAGED_ROAD",
+            "ROAD_CRACK",
+            "OPEN_MANHOLE",
+            "BROKEN_MANHOLE_COVER",
+            "WATERLOGGING",
+            "BROKEN_SIGNAL",
+            "ROAD_OBSTRUCTION",
+            "OTHER"
+          ]
+        },
+        "description": { "type": "string" },
+        "additionalNotes": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "areaName": { "type": "string" },
+        "city": { "type": "string" },
+        "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "verificationStatus": { "type": "string", "enum": ["UNVERIFIED", "VERIFIED", "REJECTED"] },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "UNDER_REVIEW", "VERIFIED", "ASSIGNED", "IN_PROGRESS", "RESOLVED", "REJECTED"]
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["CITIZEN", "AI_ASSISTED", "SENSOR_VALIDATED", "DEMO_SAMPLE"]
+        },
+        "visibility": { "type": "string", "enum": ["PUBLIC_MAP", "ARCHIVED"] },
+        "demoData": { "type": "boolean" },
+        "aiConfidence": { "type": "number" },
+        "aiSummary": { "type": "string" },
+        "imageThumbBase64": { "type": "string" },
+        "assignedTeam": { "type": "string" },
+        "duplicateGroupId": { "type": "string" },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reporterId",
+        "reporterName",
+        "category",
+        "description",
+        "latitude",
+        "longitude",
+        "areaName",
+        "city",
+        "severity",
+        "verificationStatus",
+        "status",
+        "sourceType",
+        "visibility",
+        "demoData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HazardHistoryEntry": {
+      "title": "HazardHistoryEntry",
+      "description": "Immutable status transition audit entry for a road hazard.",
+      "type": "object",
+      "properties": {
+        "hazardId": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC_MAP", "ARCHIVED"] },
+        "status": { "type": "string" },
+        "verificationStatus": { "type": "string" },
+        "note": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hazardId", "reporterId", "visibility", "status", "verificationStatus", "note", "actorId", "actorName", "createdAt"]
+    },
+    "AuthorityNote": {
+      "title": "AuthorityNote",
+      "description": "Private authority-only note attached to a hazard report.",
+      "type": "object",
+      "properties": {
+        "hazardId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hazardId", "authorId", "authorName", "note", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Report status notification for a citizen user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "relatedHazardId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "read", "createdAt", "updatedAt"]
+    },
+    "SensorEvent": {
+      "title": "SensorEvent",
+      "description": "Vehicle or device accelerometer/vibration telemetry event awaiting or after validation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "speedKmh": { "type": "number" },
+        "accelX": { "type": "number" },
+        "accelY": { "type": "number" },
+        "accelZ": { "type": "number" },
+        "vibrationIndex": { "type": "number" },
+        "anomalyStatus": { "type": "string", "enum": ["NORMAL", "POTENTIAL_ANOMALY", "VALIDATED_HAZARD", "DISMISSED"] },
+        "sourceType": { "type": "string", "enum": ["DEVICE_SENSOR", "ESP32_INGEST", "DEMO_SIMULATION"] },
+        "visibility": { "type": "string", "enum": ["OWNER_ONLY", "SHARED_DEMO"] },
+        "demoData": { "type": "boolean" },
+        "linkedHazardId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "deviceId",
+        "vehicleId",
+        "latitude",
+        "longitude",
+        "speedKmh",
+        "accelX",
+        "accelY",
+        "accelZ",
+        "vibrationIndex",
+        "anomalyStatus",
+        "sourceType",
+        "visibility",
+        "demoData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit trail for authority verification, assignment, and status changes.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorName", "action", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles isolated by UID."
+    },
+    "/authorities/{uid}": {
+      "schema": { "$ref": "#/entities/AuthorityGrant" },
+      "description": "Admin-managed registry of authorized authority accounts."
+    },
+    "/hazards/{hazardId}": {
+      "schema": { "$ref": "#/entities/RoadHazard" },
+      "description": "Road hazard reports displayed on the navigation map and authority dashboard."
+    },
+    "/hazards/{hazardId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/HazardHistoryEntry" },
+      "description": "Immutable status transition timeline for each hazard report."
+    },
+    "/hazards/{hazardId}/authority_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/AuthorityNote" },
+      "description": "Private authority-only notes isolated from citizens."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Per-user report status notifications."
+    },
+    "/sensor_events/{eventId}": {
+      "schema": { "$ref": "#/entities/SensorEvent" },
+      "description": "Device and simulated IoT sensor events separate from verified road hazards."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Authority audit logs."
+    }
+  }
+}

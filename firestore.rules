@@ -1,0 +1,408 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() &&
+             ('email_verified' in request.auth.token) &&
+             request.auth.token.email_verified == true &&
+             ('email' in request.auth.token) &&
+             request.auth.token.email == 'gp301252006@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() ||
+             (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isAuthority() {
+      return isAdmin() ||
+             (isSignedIn() && exists(/databases/$(database)/documents/authorities/$(request.auth.uid)));
+    }
+
+    function isValidRole(role) {
+      return role in ['CITIZEN', 'AUTHORITY', 'ADMIN'];
+    }
+
+    function isValidCategory(cat) {
+      return cat in [
+        'POTHOLE',
+        'DAMAGED_ROAD',
+        'ROAD_CRACK',
+        'OPEN_MANHOLE',
+        'BROKEN_MANHOLE_COVER',
+        'WATERLOGGING',
+        'BROKEN_SIGNAL',
+        'ROAD_OBSTRUCTION',
+        'OTHER'
+      ];
+    }
+
+    function isValidSeverity(sev) {
+      return sev in ['LOW', 'MEDIUM', 'HIGH'];
+    }
+
+    function isValidVerification(ver) {
+      return ver in ['UNVERIFIED', 'VERIFIED', 'REJECTED'];
+    }
+
+    function isValidStatus(status) {
+      return status in [
+        'PENDING',
+        'UNDER_REVIEW',
+        'VERIFIED',
+        'ASSIGNED',
+        'IN_PROGRESS',
+        'RESOLVED',
+        'REJECTED'
+      ];
+    }
+
+    function isValidSourceType(src) {
+      return src in ['CITIZEN', 'AI_ASSISTED', 'SENSOR_VALIDATED', 'DEMO_SAMPLE'];
+    }
+
+    function isValidVisibility(vis) {
+      return vis in ['PUBLIC_MAP', 'ARCHIVED'];
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             isValidRole(data.role) &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 120)) &&
+             (!('preferredCity' in data) || (data.preferredCity is string && data.preferredCity.size() >= 1 && data.preferredCity.size() <= 60)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAuthorityGrant(data) {
+      return data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             data.department is string && data.department.size() >= 1 && data.department.size() <= 100 &&
+             data.grantedBy is string && data.grantedBy.size() >= 1 && data.grantedBy.size() <= 128 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 120)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidHazard(data) {
+      return data.reporterId is string && data.reporterId.size() >= 1 && data.reporterId.size() <= 128 &&
+             data.reporterName is string && data.reporterName.size() >= 1 && data.reporterName.size() <= 80 &&
+             isValidCategory(data.category) &&
+             data.description is string && data.description.size() >= 5 && data.description.size() <= 1000 &&
+             data.latitude is number && data.latitude >= -90.0 && data.latitude <= 90.0 &&
+             data.longitude is number && data.longitude >= -180.0 && data.longitude <= 180.0 &&
+             data.areaName is string && data.areaName.size() >= 1 && data.areaName.size() <= 120 &&
+             data.city is string && data.city.size() >= 1 && data.city.size() <= 60 &&
+             isValidSeverity(data.severity) &&
+             isValidVerification(data.verificationStatus) &&
+             isValidStatus(data.status) &&
+             isValidSourceType(data.sourceType) &&
+             isValidVisibility(data.visibility) &&
+             data.demoData is bool &&
+             (!('additionalNotes' in data) || (data.additionalNotes is string && data.additionalNotes.size() <= 500)) &&
+             (!('aiConfidence' in data) || (data.aiConfidence is number && data.aiConfidence >= 0.0 && data.aiConfidence <= 1.0)) &&
+             (!('aiSummary' in data) || (data.aiSummary is string && data.aiSummary.size() <= 400)) &&
+             (!('imageThumbBase64' in data) || (data.imageThumbBase64 is string && data.imageThumbBase64.size() <= 220000)) &&
+             (!('assignedTeam' in data) || (data.assignedTeam is string && data.assignedTeam.size() <= 100)) &&
+             (!('duplicateGroupId' in data) || (data.duplicateGroupId is string && data.duplicateGroupId.size() <= 64)) &&
+             (!('resolvedAt' in data) || (data.resolvedAt is timestamp && data.resolvedAt <= request.time)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidHistoryEntry(data) {
+      return data.hazardId is string && data.hazardId.size() >= 1 && data.hazardId.size() <= 128 &&
+             data.reporterId is string && data.reporterId.size() >= 1 && data.reporterId.size() <= 128 &&
+             isValidVisibility(data.visibility) &&
+             isValidStatus(data.status) &&
+             isValidVerification(data.verificationStatus) &&
+             data.note is string && data.note.size() >= 1 && data.note.size() <= 500 &&
+             data.actorId is string && data.actorId.size() >= 1 && data.actorId.size() <= 128 &&
+             data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 80 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidAuthorityNote(data) {
+      return data.hazardId is string && data.hazardId.size() >= 1 && data.hazardId.size() <= 128 &&
+             data.authorId is string && data.authorId.size() >= 1 && data.authorId.size() <= 128 &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+             data.note is string && data.note.size() >= 1 && data.note.size() <= 500 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidNotification(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.message is string && data.message.size() >= 1 && data.message.size() <= 500 &&
+             (!('relatedHazardId' in data) || (data.relatedHazardId is string && data.relatedHazardId.size() >= 1 && data.relatedHazardId.size() <= 128)) &&
+             data.read is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSensorEvent(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+             data.deviceId is string && data.deviceId.size() >= 1 && data.deviceId.size() <= 64 &&
+             data.vehicleId is string && data.vehicleId.size() >= 1 && data.vehicleId.size() <= 64 &&
+             data.latitude is number && data.latitude >= -90.0 && data.latitude <= 90.0 &&
+             data.longitude is number && data.longitude >= -180.0 && data.longitude <= 180.0 &&
+             data.speedKmh is number && data.speedKmh >= 0.0 && data.speedKmh <= 250.0 &&
+             data.accelX is number && data.accelX >= -50.0 && data.accelX <= 50.0 &&
+             data.accelY is number && data.accelY >= -50.0 && data.accelY <= 50.0 &&
+             data.accelZ is number && data.accelZ >= -50.0 && data.accelZ <= 50.0 &&
+             data.vibrationIndex is number && data.vibrationIndex >= 0.0 && data.vibrationIndex <= 100.0 &&
+             data.anomalyStatus in ['NORMAL', 'POTENTIAL_ANOMALY', 'VALIDATED_HAZARD', 'DISMISSED'] &&
+             data.sourceType in ['DEVICE_SENSOR', 'ESP32_INGEST', 'DEMO_SIMULATION'] &&
+             data.visibility in ['OWNER_ONLY', 'SHARED_DEMO'] &&
+             data.demoData is bool &&
+             (!('linkedHazardId' in data) || (data.linkedHazardId is string && data.linkedHazardId.size() >= 1 && data.linkedHazardId.size() <= 128)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidActivityLog(data) {
+      return data.actorId is string && data.actorId.size() >= 1 && data.actorId.size() <= 128 &&
+             data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 80 &&
+             data.action is string && data.action.size() >= 1 && data.action.size() <= 80 &&
+             data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+             data.details is string && data.details.size() >= 1 && data.details.size() <= 500 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAuthority());
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().role == 'CITIZEN' &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'role', 'preferredCity', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         (request.auth.uid == userId &&
+                          incoming().role == existing().role &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredCity', 'updatedAt'])) ||
+                         (isAdmin() &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['role', 'updatedAt']))
+                       );
+
+      allow delete: if false;
+
+      match /notifications/{notificationId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(notificationId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(notificationId) &&
+                         (request.auth.uid == userId || isAuthority()) &&
+                         incoming().userId == userId &&
+                         incoming().read == false &&
+                         incoming().keys().hasAll(['userId', 'title', 'message', 'read', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'message', 'relatedHazardId', 'read', 'createdAt', 'updatedAt']) &&
+                         isValidNotification(incoming());
+
+        allow update: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(notificationId) &&
+                         request.auth.uid == userId &&
+                         isValidNotification(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt']);
+
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(notificationId) && request.auth.uid == userId;
+      }
+    }
+
+    match /authorities/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isAdmin() &&
+                       isValidId(uid) &&
+                       incoming().uid == uid &&
+                       incoming().keys().hasAll(['uid', 'displayName', 'department', 'grantedBy', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['uid', 'displayName', 'email', 'department', 'grantedBy', 'createdAt', 'updatedAt']) &&
+                       isValidAuthorityGrant(incoming());
+      allow update: if isAdmin() &&
+                       isValidId(uid) &&
+                       isValidAuthorityGrant(incoming()) &&
+                       incoming().uid == existing().uid &&
+                       incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+
+    match /hazards/{hazardId} {
+      allow get: if isSignedIn() && isValidId(hazardId) &&
+                    (existing().reporterId == request.auth.uid || existing().visibility == 'PUBLIC_MAP' || isAuthority());
+
+      allow list: if isSignedIn() &&
+                     (resource.data.reporterId == request.auth.uid || resource.data.visibility == 'PUBLIC_MAP' || isBootstrappedAdmin());
+
+      allow create: if isSignedIn() &&
+                       isValidId(hazardId) &&
+                       incoming().reporterId == request.auth.uid &&
+                       incoming().verificationStatus == 'UNVERIFIED' &&
+                       incoming().status == 'PENDING' &&
+                       incoming().visibility == 'PUBLIC_MAP' &&
+                       !('assignedTeam' in incoming()) &&
+                       !('resolvedAt' in incoming()) &&
+                       incoming().keys().hasAll([
+                         'reporterId', 'reporterName', 'category', 'description',
+                         'latitude', 'longitude', 'areaName', 'city', 'severity',
+                         'verificationStatus', 'status', 'sourceType', 'visibility',
+                         'demoData', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'reporterId', 'reporterName', 'category', 'description',
+                         'additionalNotes', 'latitude', 'longitude', 'areaName', 'city',
+                         'severity', 'verificationStatus', 'status', 'sourceType',
+                         'visibility', 'demoData', 'aiConfidence', 'aiSummary',
+                         'imageThumbBase64', 'duplicateGroupId', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidHazard(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(hazardId) &&
+                       isValidHazard(incoming()) &&
+                       incoming().reporterId == existing().reporterId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().demoData == existing().demoData &&
+                       incoming().sourceType == existing().sourceType &&
+                       (
+                         (isAuthority() &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'verificationStatus', 'status', 'severity', 'assignedTeam',
+                            'duplicateGroupId', 'visibility', 'resolvedAt', 'updatedAt'
+                          ])) ||
+                         (existing().reporterId == request.auth.uid &&
+                          existing().status == 'PENDING' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'category', 'description', 'additionalNotes', 'areaName',
+                            'severity', 'updatedAt'
+                          ]))
+                       );
+
+      allow delete: if isAdmin() && isValidId(hazardId);
+
+      match /history/{entryId} {
+        allow get: if isSignedIn() && isValidId(hazardId) && isValidId(entryId) &&
+                      (existing().reporterId == request.auth.uid || existing().visibility == 'PUBLIC_MAP' || isAuthority());
+        allow list: if isSignedIn() &&
+                       (resource.data.reporterId == request.auth.uid || resource.data.visibility == 'PUBLIC_MAP' || isBootstrappedAdmin());
+        allow create: if isSignedIn() &&
+                         isValidId(hazardId) &&
+                         isValidId(entryId) &&
+                         exists(/databases/$(database)/documents/hazards/$(hazardId)) &&
+                         incoming().hazardId == hazardId &&
+                         incoming().actorId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'hazardId', 'reporterId', 'visibility', 'status',
+                           'verificationStatus', 'note', 'actorId', 'actorName', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'hazardId', 'reporterId', 'visibility', 'status',
+                           'verificationStatus', 'note', 'actorId', 'actorName', 'createdAt'
+                         ]) &&
+                         isValidHistoryEntry(incoming()) &&
+                         (isAuthority() ||
+                          (get(/databases/$(database)/documents/hazards/$(hazardId)).data.reporterId == request.auth.uid &&
+                           incoming().status == 'PENDING' &&
+                           incoming().verificationStatus == 'UNVERIFIED'));
+        allow update, delete: if false;
+      }
+
+      match /authority_notes/{noteId} {
+        allow get: if isAuthority() && isValidId(hazardId) && isValidId(noteId);
+        allow list: if isBootstrappedAdmin() || (isSignedIn() && resource.data.authorId == request.auth.uid);
+        allow create: if isAuthority() &&
+                         isValidId(hazardId) &&
+                         isValidId(noteId) &&
+                         exists(/databases/$(database)/documents/hazards/$(hazardId)) &&
+                         incoming().hazardId == hazardId &&
+                         incoming().authorId == request.auth.uid &&
+                         incoming().keys().hasAll(['hazardId', 'authorId', 'authorName', 'note', 'createdAt']) &&
+                         incoming().keys().hasOnly(['hazardId', 'authorId', 'authorName', 'note', 'createdAt']) &&
+                         isValidAuthorityNote(incoming());
+        allow update, delete: if false;
+      }
+    }
+
+    match /sensor_events/{eventId} {
+      allow get: if isSignedIn() && isValidId(eventId) &&
+                    (existing().ownerId == request.auth.uid || existing().visibility == 'SHARED_DEMO' || isAuthority());
+      allow list: if isSignedIn() &&
+                     (resource.data.ownerId == request.auth.uid || resource.data.visibility == 'SHARED_DEMO' || isBootstrappedAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(eventId) &&
+                       incoming().ownerId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'ownerId', 'deviceId', 'vehicleId', 'latitude', 'longitude',
+                         'speedKmh', 'accelX', 'accelY', 'accelZ', 'vibrationIndex',
+                         'anomalyStatus', 'sourceType', 'visibility', 'demoData',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'ownerId', 'deviceId', 'vehicleId', 'latitude', 'longitude',
+                         'speedKmh', 'accelX', 'accelY', 'accelZ', 'vibrationIndex',
+                         'anomalyStatus', 'sourceType', 'visibility', 'demoData',
+                         'linkedHazardId', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSensorEvent(incoming());
+      allow update: if isSignedIn() &&
+                       isValidId(eventId) &&
+                       isValidSensorEvent(incoming()) &&
+                       incoming().ownerId == existing().ownerId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         (isAuthority() &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['anomalyStatus', 'linkedHazardId', 'updatedAt'])) ||
+                         (existing().ownerId == request.auth.uid &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['anomalyStatus', 'updatedAt']))
+                       );
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+
+    match /activity_logs/{logId} {
+      allow get: if isAuthority() && isValidId(logId);
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && resource.data.actorId == request.auth.uid);
+      allow create: if isAuthority() &&
+                       isValidId(logId) &&
+                       incoming().actorId == request.auth.uid &&
+                       incoming().keys().hasAll(['actorId', 'actorName', 'action', 'targetId', 'details', 'createdAt']) &&
+                       incoming().keys().hasOnly(['actorId', 'actorName', 'action', 'targetId', 'details', 'createdAt']) &&
+                       isValidActivityLog(incoming());
+      allow update, delete: if false;
+    }
+  }
+}

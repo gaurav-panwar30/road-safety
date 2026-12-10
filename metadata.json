@@ -1,0 +1,6 @@
+{
+  "name": "SmartRoad",
+  "description": "Road-condition-aware navigation with OpenStreetMap, OSRM routing, hazard reporting, Gemini AI road analysis, and authority dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
